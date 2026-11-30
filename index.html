@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سبزحساب | حسابداری شراکت</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{--bg:#070b09;--surface:#0e1511;--surface2:#141f18;--surface3:#1a2a20;--line:#263b2d;--text:#eff8f1;--muted:#9aafa0;--green:#21c777;--green2:#10a85f;--mint:#9af0bd;--red:#ff6678;--amber:#f0c46d;--shadow:0 18px 55px #0006}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 90% -10%,#163b26 0,transparent 34%),var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;font-size:14px}
+button,input,select{font:inherit}button{border:0;border-radius:12px;padding:11px 16px;background:linear-gradient(135deg,var(--green),var(--green2));color:#04130a;font-weight:800;cursor:pointer;transition:.2s}button:hover{filter:brightness(1.1);transform:translateY(-1px)}button.secondary{background:#1d3024;color:var(--text);border:1px solid var(--line)}button.danger{background:#55232b;color:#ffdbe0;border:1px solid #7d3440}button.ghost{background:transparent;color:var(--mint);border:1px solid var(--line)}button:disabled{opacity:.4;cursor:not-allowed}
+input,select{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:#09110c;color:var(--text);outline:none}input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px #21c77720}label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px;font-weight:600}
+header{position:sticky;top:0;z-index:5;background:#080e0bf0;backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:14px max(18px,calc((100vw - 1220px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#34e28b,#087a45);display:grid;place-items:center;color:#03210f;font-size:23px;font-weight:900;box-shadow:0 8px 24px #10a85f35}.brand h1{font-size:17px;margin:0}.brand small{color:var(--muted);font-size:11px}
+.headright{display:flex;align-items:center;gap:10px}.userchip{border:1px solid var(--line);border-radius:99px;padding:8px 12px;color:var(--mint);font-size:12px}
+main{max-width:1220px;margin:auto;padding:22px 18px 60px}.welcome{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}.welcome h2{font-size:21px;margin:0 0 4px}.welcome p{color:var(--muted);margin:0;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.metric{background:linear-gradient(145deg,#14251a,#0e1711);border:1px solid var(--line);border-radius:18px;padding:17px;position:relative;overflow:hidden}.metric:after{content:"";position:absolute;width:85px;height:85px;border-radius:50%;background:#21c7770b;left:-25px;bottom:-35px}.metric .label{color:var(--muted);font-size:12px}.metric strong{display:block;font-size:22px;margin-top:9px;letter-spacing:-.5px}.metric .hint{font-size:11px;color:var(--mint);margin-top:4px}
+nav{display:flex;gap:7px;overflow:auto;padding:17px 0 13px;scrollbar-width:none}nav button{white-space:nowrap;background:#111c15;border:1px solid var(--line);color:var(--muted);font-weight:600;padding:10px 14px}nav button.active{background:var(--green);color:#03180b;border-color:var(--green)}
+section{display:none}section.active{display:block}.panel{background:linear-gradient(145deg,#111b14,#0d1510);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 8px 28px #0002}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 14px}.sectionhead h3,.panel h3{margin:0 0 13px;font-size:15px}.sectionhead h3{margin:0}.muted{color:var(--muted)}.small{font-size:11px;color:var(--muted)}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{min-width:0}.field.full{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.statsline{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #23352a}.statsline:last-child{border:0}.statsline span{color:var(--muted)}.statsline b{font-weight:700}
+.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:650px}th,td{text-align:right;padding:12px 10px;border-bottom:1px solid #203128;font-size:12px;white-space:nowrap}th{color:var(--muted);font-weight:600;background:#0b130e}tbody tr:hover{background:#ffffff06}.pill{display:inline-flex;padding:4px 9px;border-radius:30px;background:#203329;color:var(--mint);font-size:11px}.pill.red{background:#46232a;color:#ffb7c0}.pill.amber{background:#3c321c;color:#f4d58e}.pill.green{background:#17432d;color:#9af0bd}.empty{text-align:center;padding:28px;color:var(--muted);font-size:13px}
+.notice{background:#17291d;border:1px solid #31573c;border-radius:13px;padding:12px 14px;color:#b8e9c7;font-size:12px;line-height:1.9;margin-bottom:16px}.notice.warn{background:#2b2415;border-color:#5c4b25;color:#f2d68f}
+#login{max-width:420px;margin:10vh auto;padding:28px;background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}#login h2{margin:0 0 8px}.hidden{display:none!important}
+.subtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.subtabs span{font-size:11px;color:var(--muted);padding:7px 10px;border:1px solid var(--line);border-radius:99px}
+.payrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.amountpreview{padding:12px;background:#0a130d;border:1px dashed #365740;border-radius:12px;color:var(--mint);font-size:12px}
+.search{max-width:280px}.inline{display:flex;align-items:center;gap:8px}.inline input{max-width:250px}
+.suggestions{position:absolute;z-index:20;top:100%;right:0;left:0;margin-top:5px;background:#101b14;border:1px solid #31573c;border-radius:12px;max-height:220px;overflow:auto;box-shadow:var(--shadow)}
+.suggestion-item{display:flex;justify-content:space-between;gap:10px;padding:11px 12px;cursor:pointer;border-bottom:1px solid #263b2d}
+.suggestion-item:last-child{border-bottom:0}.suggestion-item:hover,.suggestion-item.active{background:#1b3424}
+.suggestion-empty{padding:11px 12px;color:var(--muted);font-size:12px}.suggestion-item small{color:var(--muted)}
+.syncchip{font-size:11px;color:var(--muted);white-space:nowrap}.syncchip.ok{color:var(--mint)}.syncchip.err{color:var(--red)}
+footer{text-align:center;color:#657b6b;font-size:10px;padding:24px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}@media(max-width:540px){main{padding:15px 12px 45px}.grid{gap:8px}.metric{padding:13px}.metric strong{font-size:17px}.formgrid,.payrow{grid-template-columns:1fr}.welcome h2{font-size:18px}header{padding:11px 13px}.userchip{display:none}.panel{padding:14px}}
+@media print{body{background:white;color:#111}header,nav,.no-print,button{display:none!important}.panel,.metric{background:white;color:#111;border:1px solid #ccc;box-shadow:none}section{display:block!important}main{max-width:none}}
+</style></head>
+<body>
+<div id="login">
+<div class="brand" style="margin-bottom:20px"><div class="logo">س</div><div><h1>سبزحساب</h1><small>دفتر حساب شراکت</small></div></div>
+<h2>خوش آمدید</h2><p class="muted">برای ورود، حساب شریک را انتخاب کنید.</p>
+<div class="field" style="margin:15px 0"><label>حساب کاربری</label><select id="loginUser"><option value="p1">شریک اول</option><option value="p2">شریک دوم</option></select></div>
+<div class="field"><label>رمز عبور</label><input id="loginPass" type="password" placeholder="رمز عبور"></div>
+<button style="width:100%;margin-top:14px" onclick="login()">ورود به پنل</button>
+<p class="small" style="line-height:1.9;margin-top:16px">ورود با رمزی است که برای هر شریک در بخش کاربران Supabase تعریف شده است.</p><div id="loginError" class="red"></div>
+</div>
+<div id="app" class="hidden">
+<header><div class="brand"><div class="logo">س</div><div><h1>سبزحساب</h1><small id="periodLabel">دوره فعال</small></div></div><div class="headright"><span id="syncState" class="syncchip"></span><span id="who" class="userchip"></span><button class="secondary" onclick="logout()">خروج</button></div></header>
+<main>
+<div class="welcome"><div><h2>داشبورد مالی</h2><p>مدیریت فروش، دریافت‌ها و حساب شرکا در یک نگاه</p></div><span class="pill green" id="currentPeriod"></span></div>
+<div class="notice warn">اطلاعات به‌صورت آنلاین ذخیره می‌شود و بین دو شریک همگام است. با این حال مرتباً از اطلاعات پشتیبان بگیرید.</div>
+<div class="grid" id="metrics"></div>
+<nav class="no-print">
+<button class="active" data-tab="dashboard" onclick="tab('dashboard',this)">نمای کلی</button>
+<button data-tab="sale" onclick="tab('sale',this)">ثبت فروش</button>
+<button data-tab="customers" onclick="tab('customers',this)">مشتریان</button>
+<button data-tab="payments" onclick="tab('payments',this)">ثبت دریافت</button>
+<button data-tab="debts" onclick="tab('debts',this)">حساب شرکا</button>
+<button data-tab="expenses" onclick="tab('expenses',this)">هزینه‌ها</button>
+<button data-tab="reports" onclick="tab('reports',this)">گزارش‌ها</button>
+<button data-tab="settings" onclick="tab('settings',this)">تنظیمات</button>
+</nav>
+<section id="dashboard" class="active">
+<div class="two">
+<div class="panel"><h3>عملکرد شریک اول</h3><div id="p1stats"></div></div>
+<div class="panel"><h3>عملکرد شریک دوم</h3><div id="p2stats"></div></div>
+</div>
+<div class="panel"><div class="sectionhead"><h3>آخرین تراکنش‌های فروش</h3><span class="small">دوره جاری</span></div><div id="recentSales"></div></div>
+</section>
+<section id="sale">
+<div class="sectionhead"><h3>ثبت فروش جدید</h3><span class="pill">ثبت‌کننده: <b id="salePartner"></b></span></div>
+<div class="panel">
+<div class="formgrid">
+<div class="field"><label>شماره تلفن مشتری</label><input id="salePhone" inputmode="tel" placeholder="مثلاً 09123456789" oninput="saleCustomerHint()"></div>
+<div class="field" style="position:relative"><label>نام مشتری</label><input id="saleName" placeholder="نام و نام خانوادگی" autocomplete="off" oninput="saleNameSuggestions()" onfocus="saleNameSuggestions()" onkeydown="saleNameKeydown(event)" onblur="setTimeout(()=>document.getElementById('saleNameSuggest').classList.add('hidden'),150)"><div id="saleNameSuggest" class="suggestions hidden"></div></div>
+<div class="field"><label>مبلغ فروش / بسته</label><select id="salePack" onchange="saleCustomerHint()"><option value="300000">۳۰۰٬۰۰۰ تومان</option><option value="500000">۵۰۰٬۰۰۰ تومان</option><option value="1000000">۱٬۰۰۰٬۰۰۰ تومان</option><option value="2000000">۲٬۰۰۰٬۰۰۰ تومان</option></select></div>
+<div class="field"><label>روش پرداخت اولیه</label><select id="saleMethod"><option value="none">فعلاً پرداختی ندارد</option><option value="cash">نقدی</option><option value="card">واریز کارت</option><option value="both">نقدی + واریز کارت</option></select></div>
+<div class="field"><label>مبلغ نقدی پرداخت‌شده</label><input id="saleCash" type="number" min="0" value="0" oninput="saleCustomerHint()"></div>
+<div class="field"><label>مبلغ واریز کارت‌شده</label><input id="saleCard" type="number" min="0" value="0" oninput="saleCustomerHint()"></div>
+<div class="field full"><div class="amountpreview" id="salePreview">مانده بدهی: ۳۰۰٬۰۰۰ تومان</div></div>
+</div>
+<div class="actions"><button onclick="addSale()">ثبت فروش</button><button class="secondary" onclick="clearSale()">پاک کردن فرم</button></div>
+</div>
+</section>
+<section id="customers">
+<div class="sectionhead"><h3>ثبت و مدیریت مشتریان</h3><input id="customerSearch" class="search" placeholder="جست‌وجوی نام یا شماره..." oninput="renderCustomers()"></div>
+<div class="panel">
+<h3>افزودن مشتری جدید</h3><div class="formgrid">
+<div class="field"><label>نام مشتری</label><input id="newCustomerName" placeholder="نام و نام خانوادگی"></div>
+<div class="field"><label>شماره تلفن</label><input id="newCustomerPhone" inputmode="tel" placeholder="شماره موبایل"></div>
+</div><div class="actions"><button onclick="addCustomer()">افزودن مشتری</button></div>
+</div>
+<div class="panel"><div class="sectionhead"><h3>فهرست مشتریان</h3><span class="small" id="customerCount"></span></div><div id="customersTable"></div></div>
+</section>
+<section id="payments">
+<div class="sectionhead"><h3>ثبت دریافت از مشتری</h3></div>
+<div class="panel"><div class="formgrid">
+<div class="field"><label>مشتری</label><select id="paymentCustomer"></select></div>
+<div class="field"><label>تاریخ ثبت</label><input id="paymentMemo" placeholder="توضیح / شماره پیگیری (اختیاری)"></div>
+<div class="field"><label>مبلغ نقدی دریافتی</label><input id="paymentCash" type="number" min="0" value="0" oninput="paymentPreview()"></div>
+<div class="field"><label>مبلغ واریز کارت‌شده</label><input id="paymentCard" type="number" min="0" value="0" oninput="paymentPreview()"></div>
+<div class="field full"><div id="paymentPreviewBox" class="amountpreview">مجموع دریافت: ۰ تومان</div></div>
+</div><div class="actions"><button onclick="addPayment()">ثبت دریافت</button></div></div>
+<div class="panel"><h3>تاریخچه دریافت‌ها</h3><div id="paymentsTable"></div></div>
+</section>
+<section id="debts">
+<div class="sectionhead"><h3>ثبت بدهی یا طلب اختصاصی شریک</h3></div>
+<div class="panel"><div class="formgrid">
+<div class="field"><label>حساب شریک</label><select id="debtPartner"><option value="p1">شریک اول</option><option value="p2">شریک دوم</option></select></div>
+<div class="field"><label>مبلغ (تومان)</label><input id="debtAmount" type="number" min="1"></div>
+<div class="field"><label>نوع ثبت</label><select id="debtType"><option value="debit">بدهی شریک (کسر از حساب)</option><option value="credit">طلب شریک (افزایش حساب)</option></select></div>
+<div class="field"><label>توضیحات</label><input id="debtNote" placeholder="توضیح کوتاه"></div>
+</div><div class="actions"><button onclick="addPartnerEntry()">ثبت در حساب شریک</button></div></div>
+<div class="panel"><h3>سوابق بدهی و طلب شرکا</h3><div id="partnerEntries"></div></div>
+</section>
+<section id="expenses">
+<div class="sectionhead"><h3>ثبت هزینه مشترک</h3></div><div class="panel"><div class="formgrid">
+<div class="field"><label>عنوان هزینه</label><input id="expenseTitle" placeholder="مثلاً اجاره یا حمل‌ونقل"></div>
+<div class="field"><label>مبلغ (تومان)</label><input id="expenseAmount" type="number" min="1"></div>
+</div><div class="actions"><button onclick="addExpense()">ثبت هزینه</button></div></div>
+<div class="panel"><h3>هزینه‌های دوره جاری</h3><div id="expensesTable"></div></div>
+</section>
+<section id="reports">
+<div class="sectionhead"><h3>گزارش‌ها و بایگانی</h3><div class="actions no-print"><button class="secondary" onclick="exportCSV()">خروجی CSV اکسل</button><button class="secondary" onclick="window.print()">چاپ گزارش</button></div></div>
+<div class="panel"><div id="reportContent"></div></div><div class="panel"><h3>دوره‌های بایگانی‌شده</h3><div id="archiveTable"></div></div>
+</section>
+<section id="settings">
+<div class="panel"><h3>درصد سهم شرکا</h3><div class="formgrid">
+<div class="field"><label>سهم شریک اول (%)</label><input id="share1" type="number" min="0" max="100"></div>
+<div class="field"><label>سهم شریک دوم (%)</label><input id="share2" type="number" min="0" max="100"></div>
+</div><button onclick="saveShares()">ذخیره درصدها</button><p class="small">مجموع درصدها باید ۱۰۰ باشد. هزینه مشترک با همین نسبت تقسیم می‌شود.</p></div>
+<div class="panel"><h3>شروع دوره جدید</h3><p class="muted small" style="line-height:1.9">فروش و هزینه‌های دوره بایگانی می‌شوند. مانده بدهی مشتریان به‌عنوان بدهی افتتاحیه منتقل می‌شود و فروش جدید محسوب نمی‌شود. سوابق مشتریان و دریافت‌ها حفظ می‌شوند.</p><div class="field"><label>نام دوره جدید</label><input id="newPeriodName" placeholder="مثلاً آذر ۱۴۰۵ - دوره دوم"></div><button class="danger" onclick="newPeriod()">بستن دوره و شروع دوره جدید</button></div>
+<div class="panel"><h3>تغییر رمز اختصاصی حساب فعلی</h3><div class="formgrid"><div class="field"><label>رمز جدید</label><input id="newPassword" type="password"></div><div class="field"><label>تکرار رمز جدید</label><input id="newPassword2" type="password"></div></div><button onclick="changePassword()">تغییر رمز</button></div>
+<div class="panel"><h3>پشتیبان‌گیری و بازیابی</h3><div class="actions"><button onclick="backup()">دانلود فایل پشتیبان</button><label class="pill" style="padding:10px;cursor:pointer">بازیابی فایل <input type="file" accept="application/json" style="display:none" onchange="restore(event)"></label></div></div>
+</section>
+<footer>سبزحساب · نسخه اولیه مدیریت مالی شراکت</footer>
+</main></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// ===== تنظیمات Supabase (بعد از ساخت پروژه اینجا را پر کنید) =====
+const CFG={url:"https://uhhsfpxrilxlnuwyeogj.supabase.co",key:"sb_publishable_-9STqEYQY01piDPk73GO6Q_b7zDmQjO",p1Email:"soroush@gmail.com",p2Email:"ali@gmail.com"};
+const sb=(CFG.url&&CFG.key&&window.supabase)?window.supabase.createClient(CFG.url,CFG.key):null;
+// ===================================================================
+const KEY='sabzhesab_v2';
+const defaults=()=>({shares:{p1:50,p2:50},period:'دوره اول',periodNo:1,customers:{},sales:[],payments:[],expenses:[],partnerEntries:[],archives:[],openingDebts:{},createdAt:new Date().toISOString()});
+let db=defaults(),current=null,dbVersion=0,pending=0,pushing=Promise.resolve(),pollTimer=null;
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||defaults()}catch(e){return defaults()}}
+function normalize(d){let n=Object.assign(defaults(),d||{});delete n.users;return n}
+function setSync(st){const el=document.getElementById('syncState');if(!el)return;el.className='syncchip '+(st==='ok'?'ok':st==='err'?'err':'');el.textContent=st==='ok'?'● همگام':st==='err'?'● خطای اتصال':'● در حال ذخیره…'}
+function save(){renderAll();pushDb()}
+function pushDb(){
+ pending++;setSync('busy');
+ pushing=pushing.then(async()=>{
+  try{
+   const next=dbVersion+1;
+   const {data,error}=await sb.from('ledger').update({data:db,version:next,updated_at:new Date().toISOString()}).eq('id',1).eq('version',dbVersion).select('version');
+   if(error)throw error;
+   if(!data||!data.length){await loadCloud();renderAll();setSync('ok');alert('شریک دیگر هم‌زمان اطلاعاتی ثبت کرده بود. اطلاعات به‌روز شد؛ لطفاً مورد آخر را دوباره ثبت کنید.');return}
+   dbVersion=next;setSync('ok');
+  }catch(e){console.error(e);setSync('err');alert('ذخیره آنلاین انجام نشد. اینترنت را بررسی کنید و دوباره تلاش کنید.')}
+  finally{pending--}
+ });
+}
+async function loadCloud(){
+ let {data,error}=await sb.from('ledger').select('data,version').eq('id',1).maybeSingle();
+ if(error)throw error;
+ if(data){db=normalize(data.data);dbVersion=data.version;return}
+ let local=null;try{local=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ db=normalize(local);
+ let ins=await sb.from('ledger').insert({id:1,data:db,version:1});
+ if(ins.error){let r=await sb.from('ledger').select('data,version').eq('id',1).maybeSingle();if(r.error||!r.data)throw ins.error;db=normalize(r.data.data);dbVersion=r.data.version;return}
+ dbVersion=1;
+}
+function applyRemote(row){if(!row||pending>0||row.version<=dbVersion)return;db=normalize(row.data);dbVersion=row.version;setSync('ok');renderAll()}
+async function pollCloud(){if(!current||pending>0)return;try{let {data}=await sb.from('ledger').select('data,version').eq('id',1).maybeSingle();if(data)applyRemote(data);setSync('ok')}catch(e){setSync('err')}}
+function subscribeCloud(){
+ sb.channel('ledger-sync').on('postgres_changes',{event:'UPDATE',schema:'public',table:'ledger'},payload=>applyRemote(payload.new)).subscribe();
+ clearInterval(pollTimer);pollTimer=setInterval(pollCloud,20000);
+}
+async function startSession(u){
+ current=u;
+ await loadCloud();
+ document.getElementById('login').classList.add('hidden');document.getElementById('app').classList.remove('hidden');
+ who.textContent=u==='p1'?'شریک اول':'شریک دوم';salePartner.textContent=who.textContent;
+ setSync('ok');renderAll();subscribeCloud();
+}
+function money(n){return Math.round(Number(n)||0).toLocaleString('fa-IR')+' تومان'}
+function date(){return new Date().toLocaleString('fa-IR')}
+async function login(){
+ if(!sb){loginError.textContent='تنظیمات Supabase هنوز در فایل وارد نشده است.';return}
+ let u=loginUser.value,p=loginPass.value;loginError.textContent='';
+ let {error}=await sb.auth.signInWithPassword({email:CFG[u+'Email'],password:p});
+ if(error){loginError.textContent='رمز عبور صحیح نیست.';return}
+ try{await startSession(u)}catch(e){console.error(e);loginError.textContent='ارتباط با سرور برقرار نشد.'}
+}
+async function logout(){current=null;clearInterval(pollTimer);if(sb){await sb.removeAllChannels();await sb.auth.signOut()}app.classList.add('hidden');document.getElementById('login').classList.remove('hidden');loginPass.value=''}
+function tab(id,btn){document.querySelectorAll('section').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');renderAll()}
+function addCustomer(){let name=newCustomerName.value.trim(),phone=newCustomerPhone.value.trim();if(!name||!phone){alert('نام و شماره تلفن را وارد کنید.');return}if(db.customers[phone]){alert('این شماره قبلاً ثبت شده است.');return}db.customers[phone]={name,phone,created:date()};newCustomerName.value='';newCustomerPhone.value='';save();alert('مشتری اضافه شد.')}
+function customerBalance(phone){let opening=Number(db.openingDebts[phone]||0);let currentSales=db.sales.filter(s=>s.phone===phone&&s.period===db.period).reduce((a,s)=>a+s.amount,0);let received=db.payments.filter(p=>p.phone===phone&&p.period===db.period).reduce((a,p)=>a+p.total,0);return Math.max(0,opening+currentSales-received)}
+function editCustomer(oldPhone){
+ let c=db.customers[oldPhone];if(!c)return;
+ let name=prompt('نام جدید مشتری:',c.name);if(name===null)return;name=name.trim();
+ if(!name){alert('نام مشتری نمی‌تواند خالی باشد.');return}
+ let phone=prompt('شماره تلفن جدید مشتری:',oldPhone);if(phone===null)return;phone=phone.trim();
+ if(!phone){alert('شماره تلفن نمی‌تواند خالی باشد.');return}
+ if(phone!==oldPhone&&db.customers[phone]){alert('این شماره تلفن برای مشتری دیگری ثبت شده است.');return}
+ if(phone!==oldPhone){
+  db.customers[phone]={...c,name,phone};
+  delete db.customers[oldPhone];
+  db.sales.forEach(x=>{if(x.phone===oldPhone)x.phone=phone});
+  db.payments.forEach(x=>{if(x.phone===oldPhone)x.phone=phone});
+  if(Object.prototype.hasOwnProperty.call(db.openingDebts,oldPhone)){db.openingDebts[phone]=db.openingDebts[oldPhone];delete db.openingDebts[oldPhone]}
+ }else db.customers[oldPhone].name=name;
+ save();alert('اطلاعات مشتری و سوابق مرتبط به‌روزرسانی شد.');
+}
+function deleteCustomer(phone){
+ let c=db.customers[phone];if(!c)return;
+ let hasHistory=db.sales.some(x=>x.phone===phone)||db.payments.some(x=>x.phone===phone)||Number(db.openingDebts[phone]||0)>0;
+ if(hasHistory){alert('این مشتری سابقه فروش، دریافت یا مانده حساب دارد؛ برای حفظ سوابق مالی امکان حذف کامل وجود ندارد. ابتدا می‌توانید نام یا شماره او را ویرایش کنید.');return}
+ if(!confirm('مشتری «'+c.name+'» حذف شود؟ این کار قابل بازگشت نیست.'))return;
+ delete db.customers[phone];delete db.openingDebts[phone];save();
+}
+function totalCustomerReceived(phone){return db.payments.filter(p=>p.phone===phone).reduce((a,p)=>a+p.total,0)}
+let saleSuggestionIndex=-1;
+function normalizeCustomerText(v){
+ return String(v||'').trim().toLocaleLowerCase('fa')
+  .replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/\s+/g,' ');
+}
+function saleNameSuggestions(){
+ const nameInput=document.getElementById('saleName');
+ const box=document.getElementById('saleNameSuggest');
+ const q=normalizeCustomerText(nameInput.value);
+ saleSuggestionIndex=-1;
+
+ if(!q){
+  box.classList.add('hidden');
+  box.innerHTML='';
+  return;
+ }
+
+ // As soon as one character is typed, show every saved customer
+ // whose name starts with that character (e.g. "ع" -> "علی"، "علیرضا").
+ const matches=Object.values(db.customers).filter(c=>
+  normalizeCustomerText(c.name).startsWith(q)
+ ).slice(0,12);
+
+ if(!matches.length){
+  box.innerHTML='<div class="suggestion-empty">مشتری ثبت‌شده‌ای با این حرف یا عبارت پیدا نشد.</div>';
+  box.classList.remove('hidden');
+  return;
+ }
+
+ box.innerHTML=matches.map(c=>
+  `<div class="suggestion-item" data-phone="${esc(c.phone)}" onmousedown="chooseSaleCustomer('${esc(c.phone)}')"><b>${esc(c.name)}</b><small>${esc(c.phone)}</small></div>`
+ ).join('');
+ box.classList.remove('hidden');
+}
+function saleNameKeydown(event){
+ let box=document.getElementById('saleNameSuggest');
+ if(box.classList.contains('hidden'))return;
+ let items=[...box.querySelectorAll('.suggestion-item')];
+ if(event.key==='ArrowDown'||event.key==='ArrowUp'){
+  if(!items.length)return;
+  event.preventDefault();
+  saleSuggestionIndex=(saleSuggestionIndex+(event.key==='ArrowDown'?1:-1)+items.length)%items.length;
+  items.forEach((el,i)=>el.classList.toggle('active',i===saleSuggestionIndex));
+ }else if(event.key==='Enter'&&items.length){
+  event.preventDefault();
+  let item=items[saleSuggestionIndex>=0?saleSuggestionIndex:0];
+  chooseSaleCustomer(item.dataset.phone);
+ }else if(event.key==='Escape'){
+  box.classList.add('hidden');
+ }
+}
+function chooseSaleCustomer(phone){
+ const c=db.customers[phone];if(!c)return;
+ document.getElementById('saleName').value=c.name;
+ document.getElementById('salePhone').value=c.phone;
+ document.getElementById('saleNameSuggest').classList.add('hidden');
+ saleCustomerHint();
+}
+function saleCustomerHint(){let ph=salePhone.value.trim(),amount=Number(salePack.value),cash=Number(saleCash.value)||0,card=Number(saleCard.value)||0,paid=cash+card; salePreview.textContent=`مبلغ فروش: ${money(amount)} | دریافت اولیه: ${money(paid)} | مانده بدهی این خرید: ${money(Math.max(0,amount-paid))}`;let c=db.customers[ph];if(c) salePreview.textContent+=` | مشتری موجود؛ مانده قبلی: ${money(customerBalance(ph))}`}
+function clearSale(){salePhone.value='';saleName.value='';saleCash.value=0;saleCard.value=0;saleMethod.value='none';document.getElementById('saleNameSuggest').classList.add('hidden');saleCustomerHint()}
+function addSale(){let phone=salePhone.value.trim(),name=saleName.value.trim(),amount=Number(salePack.value),cash=Number(saleCash.value)||0,card=Number(saleCard.value)||0;if(!phone||!name){alert('نام و شماره تلفن مشتری را وارد کنید.');return}if(cash<0||card<0||cash+card>amount){alert('مجموع دریافتی نباید از مبلغ فروش بیشتر باشد.');return}if(!db.customers[phone])db.customers[phone]={name,phone,created:date()};else db.customers[phone].name=name;let id=crypto.randomUUID();db.sales.push({id,phone,amount,partner:current,period:db.period,date:date()});if(cash+card>0)db.payments.push({id:crypto.randomUUID(),phone,saleId:id,total:cash+card,cash,card,memo:'دریافت هنگام ثبت فروش',period:db.period,date:date(),by:current});clearSale();save();alert('فروش و دریافت اولیه ثبت شد.')}
+function addPayment(){let phone=paymentCustomer.value,cash=Number(paymentCash.value)||0,card=Number(paymentCard.value)||0,total=cash+card;if(!phone){alert('مشتری را انتخاب کنید.');return}if(total<=0){alert('مبلغ دریافت را وارد کنید.');return}let balance=customerBalance(phone);if(total>balance){alert('مبلغ دریافت نمی‌تواند از مانده بدهی بیشتر باشد.');return}db.payments.push({id:crypto.randomUUID(),phone,total,cash,card,memo:paymentMemo.value.trim(),period:db.period,date:date(),by:current});paymentCash.value=0;paymentCard.value=0;paymentMemo.value='';save();paymentPreview();alert('دریافت ثبت شد.')}
+function paymentPreview(){let t=(Number(paymentCash.value)||0)+(Number(paymentCard.value)||0);document.getElementById('paymentPreviewBox').textContent='مجموع دریافت: '+money(t)}
+function settleCustomer(phone){let bal=customerBalance(phone);if(!bal)return alert('این مشتری بدهی ندارد.');if(!confirm('کل مانده بدهی '+money(bal)+' تسویه شود؟'))return;db.payments.push({id:crypto.randomUUID(),phone,total:bal,cash:0,card:bal,memo:'تسویه کامل مانده با واریز کارت (ثبت سریع)',period:db.period,date:date(),by:current});save()}
+function addPartnerEntry(){let partner=debtPartner.value,amount=Number(debtAmount.value),type=debtType.value,note=debtNote.value.trim();if(!amount||amount<1){alert('مبلغ معتبر وارد کنید.');return}db.partnerEntries.push({id:crypto.randomUUID(),partner,amount,type,note,period:db.period,date:date()});debtAmount.value='';debtNote.value='';save()}
+function addExpense(){let title=expenseTitle.value.trim(),amount=Number(expenseAmount.value);if(!title||!amount||amount<1){alert('عنوان و مبلغ معتبر وارد کنید.');return}db.expenses.push({id:crypto.randomUUID(),title,amount,period:db.period,date:date(),by:current});expenseTitle.value='';expenseAmount.value='';save()}
+function currentSales(p){return db.sales.filter(s=>s.period===db.period&&(!p||s.partner===p))}
+function receivedForSalePeriod(p){return db.payments.filter(x=>x.period===db.period&&(!p||db.sales.find(s=>s.id===x.saleId)?.partner===p)).reduce((a,x)=>a+x.total,0)}
+function stats(p){let ss=currentSales(p),gross=ss.reduce((a,s)=>a+s.amount,0),collected=receivedForSalePeriod(p),unpaid=Math.max(0,gross-collected),expenses=db.expenses.filter(e=>e.period===db.period).reduce((a,e)=>a+e.amount,0),share=db.shares[p]/100,entries=db.partnerEntries.filter(e=>e.period===db.period&&e.partner===p).reduce((a,e)=>a+(e.type==='credit'?e.amount:-e.amount),0);return{gross,collected,unpaid,expense:expenses*share,entries,net:gross-expenses*share+entries,count:ss.length}}
+function metric(t,v,h){return `<div class="metric"><div class="label">${t}</div><strong>${v}</strong><div class="hint">${h||''}</div></div>`}
+function statsHTML(s){return `<div class="statsline"><span>فروش ثبت‌شده</span><b>${money(s.gross)}</b></div><div class="statsline"><span>دریافت‌شده</span><b style="color:var(--mint)">${money(s.collected)}</b></div><div class="statsline"><span>مانده فروش</span><b style="color:var(--amber)">${money(s.unpaid)}</b></div><div class="statsline"><span>سهم هزینه مشترک</span><b>${money(s.expense)}</b></div><div class="statsline"><span>تعدیلات اختصاصی</span><b>${money(s.entries)}</b></div><div class="statsline"><span>مانده محاسباتی</span><b style="color:var(--mint)">${money(s.net)}</b></div><div class="small">تعداد فروش: ${s.count}</div>`}
+function table(headers,rows){return `<div class="tablewrap"><table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+function renderAll(){if(!current)return;periodLabel.textContent='دوره فعال: '+db.period;currentPeriod.textContent=db.period;let a=stats('p1'),b=stats('p2'),total=a.gross+b.gross,exp=db.expenses.filter(e=>e.period===db.period).reduce((x,e)=>x+e.amount,0),debt=Object.keys(db.customers).reduce((x,ph)=>x+customerBalance(ph),0),collected=db.payments.filter(p=>p.period===db.period).reduce((x,p)=>x+p.total,0);metrics.innerHTML=metric('فروش دوره',money(total),'مجموع فروش دو شریک')+metric('دریافت دوره',money(collected),'نقدی و واریز کارت')+metric('مانده بدهی مشتریان',money(debt),'شامل مانده افتتاحیه')+metric('هزینه مشترک',money(exp),'هزینه ثبت‌شده دوره');p1stats.innerHTML=statsHTML(a);p2stats.innerHTML=statsHTML(b);let recent=currentSales().slice(-7).reverse();recentSales.innerHTML=recent.length?table(['تاریخ','مشتری','ثبت‌کننده','مبلغ','وضعیت'],recent.map(s=>[s.date,db.customers[s.phone]?.name||s.phone,s.partner==='p1'?'اول':'دوم',money(s.amount),customerBalance(s.phone)>0?'<span class="pill amber">دارای مانده</span>':'<span class="pill green">تسویه</span>'])):'<div class="empty">هنوز فروشی ثبت نشده است.</div>';renderCustomers();renderPayments();renderPartnerEntries();renderExpenses();renderReports();share1.value=db.shares.p1;share2.value=db.shares.p2;let pcSel=paymentCustomer.value;paymentCustomer.innerHTML='<option value="">انتخاب مشتری</option>'+Object.values(db.customers).map(c=>`<option value="${esc(c.phone)}">${esc(c.name)} - ${esc(c.phone)} | مانده: ${money(customerBalance(c.phone))}</option>`).join('');paymentCustomer.value=pcSel;paymentPreview()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderCustomers(){if(!customersTable)return;let q=(customerSearch.value||'').trim().toLowerCase(),arr=Object.values(db.customers).filter(c=>(c.phone+c.name).toLowerCase().includes(q));customerCount.textContent=arr.length.toLocaleString('fa-IR')+' مشتری';let rows=arr.map(c=>{let d=customerBalance(c.phone),count=db.sales.filter(s=>s.phone===c.phone).length;return[esc(c.name),esc(c.phone),count,money(d),`<div class="inline"><button class="secondary" onclick="editCustomer('${esc(c.phone)}')">ویرایش</button><button class="danger" onclick="deleteCustomer('${esc(c.phone)}')">حذف</button>${d?`<button class="ghost" onclick="quickPay('${esc(c.phone)}')">ثبت دریافت</button>`:'<span class="pill green">تسویه</span>'}</div>`]});customersTable.innerHTML=rows.length?table(['نام مشتری','شماره تلفن','تعداد خرید','مانده بدهی','عملیات'],rows):'<div class="empty">مشتری‌ای ثبت نشده است.</div>'}
+function quickPay(phone){tab('payments',document.querySelector('[data-tab="payments"]'));paymentCustomer.value=phone;paymentPreview()}
+function renderPayments(){let rows=db.payments.slice().reverse().map(p=>[p.date,esc(db.customers[p.phone]?.name||p.phone),money(p.cash),money(p.card),money(p.total),p.memo||'—',p.period]);paymentsTable.innerHTML=rows.length?table(['تاریخ','مشتری','نقدی','واریز کارت','جمع دریافت','توضیحات','دوره'],rows):'<div class="empty">دریافتی ثبت نشده است.</div>'}
+function renderPartnerEntries(){let rows=db.partnerEntries.slice().reverse().map(e=>[e.date,e.partner==='p1'?'شریک اول':'شریک دوم',e.type==='debit'?'بدهی':'طلب',money(e.amount),esc(e.note||'—'),e.period]);partnerEntries.innerHTML=rows.length?table(['تاریخ','شریک','نوع','مبلغ','توضیحات','دوره'],rows):'<div class="empty">موردی ثبت نشده است.</div>'}
+function renderExpenses(){let rows=db.expenses.filter(e=>e.period===db.period).slice().reverse().map(e=>[e.date,esc(e.title),money(e.amount),e.by==='p1'?'شریک اول':'شریک دوم']);expensesTable.innerHTML=rows.length?table(['تاریخ','عنوان','مبلغ','ثبت‌کننده'],rows):'<div class="empty">هزینه‌ای ثبت نشده است.</div>'}
+function renderReports(){let a=stats('p1'),b=stats('p2'),debtors=Object.keys(db.customers).filter(ph=>customerBalance(ph)>0).length;reportContent.innerHTML=`<div class="statsline"><span>دوره جاری</span><b>${esc(db.period)}</b></div><div class="statsline"><span>فروش شریک اول</span><b>${money(a.gross)}</b></div><div class="statsline"><span>فروش شریک دوم</span><b>${money(b.gross)}</b></div><div class="statsline"><span>تعداد مشتریان</span><b>${Object.keys(db.customers).length}</b></div><div class="statsline"><span>تعداد بدهکاران</span><b>${debtors}</b></div><div class="statsline"><span>سهم شرکا</span><b>${db.shares.p1}% / ${db.shares.p2}%</b></div>`;let ar=db.archives.map(x=>[esc(x.period),money(x.totalSales),money(x.expenses),x.closedAt]);archiveTable.innerHTML=ar.length?table(['نام دوره','مجموع فروش','هزینه‌ها','تاریخ بستن'],ar):'<div class="empty">دوره‌ای بایگانی نشده است.</div>'}
+function saveShares(){let x=Number(share1.value),y=Number(share2.value);if(x<0||y<0||x+y!==100){alert('مجموع درصدها باید دقیقاً ۱۰۰ باشد.');return}db.shares={p1:x,p2:y};save();alert('درصدها ذخیره شد.')}
+function newPeriod(){let name=newPeriodName.value.trim();if(!name){alert('نام دوره جدید را وارد کنید.');return}if(!confirm('دوره جاری بایگانی و دوره جدید شروع شود؟ مانده بدهی مشتریان منتقل خواهد شد.'))return;let ss=currentSales(),total=ss.reduce((a,s)=>a+s.amount,0),ex=db.expenses.filter(e=>e.period===db.period).reduce((a,e)=>a+e.amount,0),currentPayments=db.payments.filter(p=>p.period===db.period);db.archives.push({period:db.period,totalSales:total,expenses:ex,closedAt:date(),sales:ss,expenseItems:db.expenses.filter(e=>e.period===db.period),payments:currentPayments});Object.keys(db.customers).forEach(ph=>{db.openingDebts[ph]=customerBalance(ph)});db.periodNo++;db.period=name;newPeriodName.value='';save();alert('دوره جدید آغاز شد و مانده بدهکاران منتقل شد.')}
+async function changePassword(){let a=newPassword.value,b=newPassword2.value;if(a.length<6||a!==b){alert('رمزها باید یکسان و حداقل ۶ کاراکتر باشند.');return}let {error}=await sb.auth.updateUser({password:a});if(error){alert('تغییر رمز انجام نشد.');return}newPassword.value='';newPassword2.value='';alert('رمز تغییر کرد.')}
+function backup(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sabzhesab-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function restore(ev){let f=ev.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.sales||!d.customers||!d.payments)throw 0;if(confirm('اطلاعات فعلی (برای هر دو شریک) با فایل پشتیبان جایگزین شود؟')){db=normalize(d);save();alert('بازیابی انجام شد.')}}catch(e){alert('فایل پشتیبان معتبر نیست.')}};r.readAsText(f)}
+function exportCSV(){let rows=[['تاریخ','شماره','نام','شریک','مبلغ فروش','دوره'],...db.sales.map(s=>[s.date,s.phone,db.customers[s.phone]?.name||'',s.partner,s.amount,s.period]),[],['تاریخ دریافت','شماره','نام','نقدی','واریز کارت','جمع','دوره'],...db.payments.map(p=>[p.date,p.phone,db.customers[p.phone]?.name||'',p.cash,p.card,p.total,p.period])];let csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\n'),blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sabzhesab-report.csv';a.click();URL.revokeObjectURL(a.href)}
+(async()=>{
+ if(!sb){loginError.textContent='تنظیمات Supabase هنوز در فایل وارد نشده است.';return}
+ try{let {data}=await sb.auth.getSession();if(data.session){let em=(data.session.user.email||'').toLowerCase(),u=em===CFG.p1Email?'p1':em===CFG.p2Email?'p2':null;if(u){loginUser.value=u;await startSession(u)}}}catch(e){console.error(e)}
+})();
+</script></body></html>
